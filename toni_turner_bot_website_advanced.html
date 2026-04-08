@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toni Turner AI Trading Bot</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card: #020617;
+  --accent: #38bdf8;
+}
+
+body.light {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --card: #f1f5f9;
+}
+
+body {
+  margin:0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding:20px;
+  text-align:center;
+  border-bottom:1px solid var(--accent);
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  padding:10px;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration:none;
+  font-size:14px;
+}
+
+button {
+  padding:8px 12px;
+  background: var(--accent);
+  border:none;
+  cursor:pointer;
+}
+
+section {
+  padding:30px;
+}
+
+.card {
+  background: var(--card);
+  padding:20px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+#status {
+  font-weight:bold;
+}
+
+canvas {
+  max-width:600px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Toni Turner AI Trading Bot</h1>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<nav>
+<a href="#">Overview</a>
+<a href="#">Setup</a>
+<a href="#">Dashboard</a>
+</nav>
+
+<section>
+<h2>System Flow</h2>
+<div class="card">
+<p>TradingView → Webhook → Flask → Bot → Webull</p>
+</div>
+</section>
+
+<section>
+<h2>Live Bot Status</h2>
+<div class="card">
+<p>Status: <span id="status">Checking...</span></p>
+<button onclick="checkStatus()">Refresh</button>
+</div>
+</section>
+
+<section>
+<h2>Trade Performance</h2>
+<div class="card">
+<canvas id="chart"></canvas>
+</div>
+</section>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+async function checkStatus() {
+  try {
+    let res = await fetch("http://localhost:5000/health");
+    let data = await res.json();
+    document.getElementById("status").innerText = "Running";
+  } catch {
+    document.getElementById("status").innerText = "Offline";
+  }
+}
+
+checkStatus();
+
+// Simple chart
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+canvas.width = 600;
+canvas.height = 300;
+
+ctx.beginPath();
+ctx.moveTo(0,150);
+ctx.lineTo(100,120);
+ctx.lineTo(200,180);
+ctx.lineTo(300,100);
+ctx.stroke();
+</script>
+
+</body>
+</html>
